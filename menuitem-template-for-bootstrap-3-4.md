@@ -2,7 +2,7 @@ In order to style your menu using bootstrap 3 or bootstrap 4 you can override th
 
     {% load treenav_tags i18n %}
     {% if menuitem.enabled_children %}
-    <ul id="menu{% if menuitem.node.slug %}-{{ menuitem.node.slug }}{% endif %}" class="{% if menuitem.node.slug == 'menu-principale' %}nav navbar-nav menu {% endif %}depth-{{ menuitem.node.level }}{% if menuitem.node.level != 0 %} dropdown-menu{% endif %}">
+    <ul id="menu{% if menuitem.node.slug %}-{{ menuitem.node.slug }}{% endif %}" class="nav navbar-nav menu depth-{{ menuitem.node.level }}{% if menuitem.node.level != 0 %} dropdown-menu{% endif %}">
         {% for item in menuitem.enabled_children %}
         <li id="menu-item-{{ item.node.slug }}" class="nav-item {% if item.active %}active{% else %}inactive{% endif %}-menu-item{% if not menuitem.node.is_root_node %} {{ menuitem.node.slug }}-child{% else %} top-level{% endif %}">
             <a class="nav-link {% if item.active %}active{% else %}inactive{% endif %}-menu-item-link{% if not menuitem.node.is_root_node %} {{ menuitem.node.slug }}-child-link{% else %} top-level-link{% endif %}{% if item.node.children.count %} dropdown-toggle{% endif %}" {% if item.node.children.count %}data-toggle="dropdown"{% endif %}  href="{% if item.node.href %}{{ item.node.href }}{% else %}{% url 'treenav_undefined_url' item_slug=item.node.slug %}{% endif %}" title="{{ item.node.label }}">{{ item.node.label }}</a>
